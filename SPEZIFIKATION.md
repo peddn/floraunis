@@ -1,4 +1,4 @@
-# Floraunis: Spezifikation 0.3
+# Floraunis: Spezifikation 0.4
 
 Stand: 25.12.2026. Status: Entwurf vor Phase 1, enthält keinen Code.
 
@@ -360,7 +360,14 @@ Sind 10 Floraunis vorhanden (S), ruhen neue Kapseln, bis Platz ist.
 - Bedürfnisse, Stoffe und Vertrauen im Verlauf
 - einen Satz in Alltagssprache, etwa: „Wollte zur Kugel, aber der Durst war stärker.“
 
-Der Satz entsteht aus Textbausteinen und den echten Entscheidungswerten. Im Spiel erscheint eine einfache Fassung, für die Entwicklung eine vollständige.
+Der Satz entsteht aus Textbausteinen und den echten Entscheidungswerten. Es gibt zwei Fassungen:
+
+![Konzeptskizze des Gehirn-Inspektors mit Beispielwerten](docs/gehirn-inspektor-konzept.png)
+
+- **Im Spiel:** Gedankenblase mit den abgewogenen Objekten, der Satz, das dringendste Bedürfnis und das Vertrauen. Balken und Worte wie „stark“, keine Zahlen. „Warum hat es das getan?“ erklärt die Gründe in einfachen Worten.
+- **Für die Entwicklung:** alle Angaben mit Zahlen, dazu die Rechnung der Bitte aus 5.8 und die Aktivität des Gedächtnisses. Der Verlauf lässt sich zwischen allen Bedürfnissen, Stoffen und Vertrauen umschalten.
+
+Beide Fassungen lesen dieselben Entscheidungswerte und verändern sie nie. In Phase 2 genügt eine Textausgabe mit den Angaben der vollständigen Fassung, die Oberfläche folgt in Phase 4. Alle Zahlen in der Skizze sind Beispiele.
 
 ## 8. Technik
 
