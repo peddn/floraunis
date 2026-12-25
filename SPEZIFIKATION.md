@@ -1,4 +1,4 @@
-# Floraunis: Spezifikation 0.2
+# Floraunis: Spezifikation 0.3
 
 Stand: 25.12.2026. Status: Entwurf vor Phase 1, enthält keinen Code.
 
@@ -75,6 +75,26 @@ Regeln für jedes Objekt:
 - **Nutzen-Check:** Ein automatischer Test führt jede vorgesehene Nutzung mit passendem Bedürfnis aus. Das Gesamtergebnis muss das beabsichtigte Vorzeichen haben.
 - **Garantiertes Ende:** Jede Nutzung endet mit Erfolg, Fehlschlag oder Zeitablauf und gibt das Objekt wieder frei.
 - Verschwindet ein Objekt, werden alle Verweise darauf ungültig, auch in der Erinnerung der Floraunis.
+
+### 3.3 Aufbau des Gewächshauses
+
+![Konzeptskizze des verwilderten Gewächshauses](docs/gewaechshaus-konzept.png)
+
+Das Gewächshaus ist groß, verlassen und überwuchert. Ein Baum ist durch das Dach gewachsen, Scheiben sind zerbrochen, das Eisen rostet. Die Skizze zeigt Aufteilung und Stimmung, Beschriftungen gibt es im Spiel nicht.
+
+| Bereich | Ebenen | Objekte |
+|---|---|---|
+| Kalthaus | Boden, Steinterrasse mit Stufe | Heilkraut, Wasserschale, Rollkugel, Lüftungshebel |
+| Warmhaus | Boden, Eisengalerie, begehbarer Ast | Nährbeet, Süßkapsel, Tropfquelle, Wärmelampe, Schattenmatte, Bitterblatt |
+| Schattenkeller | Gewölbe mit Säulen und Teich | Moosnest, Klangschote |
+| Verfallener Flügel | gesperrt | in der ersten Fassung nur Kulisse |
+
+- Ein Durchgang verbindet Kalthaus und Warmhaus. Eine Wurzel führt als Rampe vom Kalthaus in den Keller, eine weitere vom Warmhausboden zur Galerie.
+- Die Süßkapsel hängt am Ast und fällt reif zu Boden.
+- Der Teich ist Kulisse und keine Wasserquelle.
+- Floraunis bewegen sich auf festen Wegen, die Boden, Rampen und Ebenen verbinden. Jedes Objekt muss über einen Weg erreichbar sein, ein automatischer Test prüft das.
+- Wasser, Futter, Wärme und Ruhe liegen verteilt, damit Ortskenntnis nützlich ist. Kein Grundbedürfnis darf allein wegen der Entfernung unerfüllbar sein.
+- Phase 1 bis 3 nutzen eine kleine, ebene Testwelt. Die große Welt entsteht in Phase 4: erst Kalthaus und Warmhaus, dann der Keller.
 
 ## 4. Floraunis: Körper und Stoffwechsel
 
@@ -330,6 +350,8 @@ Sind 10 Floraunis vorhanden (S), ruhen neue Kapseln, bis Platz ist.
 | Klima regeln | siehe 3.1 |
 | Behandeln | Heilkraut anbieten, absondern |
 
+**Ansicht.** Die Kamera lässt sich verschieben und zoomen und kann einem Florauni folgen. Eine schmale Leiste zeigt alle Floraunis mit Aufenthaltsort und dringendstem Bedürfnis. Ein Klick springt dorthin.
+
 **Gehirn-Inspektor.** Für ein ausgewähltes Florauni zeigt er:
 
 - die drei stärksten Möglichkeiten und woraus sich ihr Antrieb zusammensetzt
@@ -408,7 +430,7 @@ Vorgaben:
 4. Gehirn, Lernen, Textfassung des Inspektors
 5. Wörter, Bitten, Schlaf
 6. Gene, Vermehrung, Evolution
-7. Godot-Oberfläche, Animation, alle Objekte, Krankheit
+7. Godot-Oberfläche mit Kamera, Animation, Kalthaus und Warmhaus, dann Keller, alle Objekte, Krankheit
 
 ## 11. Risiken und offene Punkte
 
@@ -417,6 +439,7 @@ Vorgaben:
 | Lernen ist nicht sichtbar | Inspektor und Ohren früh testen |
 | Nur 1.735 lernende Gewichte reichen nicht | in Phase 2 die Mischschicht vergrößern oder mitlernen lassen |
 | Folgsame wirken ferngesteuert | Eigenantrieb, Notschwelle und sichtbare Gründe abstimmen |
+| Weite Wege überfordern die Floraunis | Wegzeiten messen, Objekte näher rücken oder doppelt anbieten |
 | Alle züchten nur Folgsame | Vorteile eigenwilliger Floraunis messen und stärken |
 | Rust erschwert den Einstieg für Mitwirkende | einfacher Code, kurze Erklärung je Baustein |
 
