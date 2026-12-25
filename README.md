@@ -2,6 +2,8 @@
 
 Ein Spiel um lernende Wesen, die Floraunis, halb Tier, halb Pflanze, in einem überwucherten Gewächshaus. Du steuerst sie nicht, sondern pflegst, unterrichtest und verstehst sie.
 
+![Konzeptskizze eines Florauni](docs/florauni-konzept.png)
+
 - Jedes Florauni hat ein eigenes kleines neuronales Netz, das im Spiel weiterlernt.
 - Ein Stoffwechsel erzeugt Bedürfnisse, und aus ihrer Befriedigung lernt das Florauni.
 - Charakter ist erblich: von anhänglich und folgsam bis eigenwillig.

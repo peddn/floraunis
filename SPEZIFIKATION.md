@@ -1,4 +1,4 @@
-# Floraunis: Spezifikation 0.1
+# Floraunis: Spezifikation 0.2
 
 Stand: 25.12.2026. Status: Entwurf vor Phase 1, enthält keinen Code.
 
@@ -80,7 +80,7 @@ Regeln für jedes Objekt:
 
 ### 4.1 Gestalt und Leben
 
-Klein, vierbeinig, mit Blattkragen. Haltung und Farbe des Kragens zeigen Stimmung und Gesundheit.
+Klein, vierbeinig, mit Moosfell und großen Blattohren. Haltung und Farbe der Ohren zeigen Stimmung und Gesundheit. Einzelheiten stehen in 4.5.
 
 | Lebensphase | Dauer (S) | Besonderheit |
 |---|---|---|
@@ -121,9 +121,37 @@ Regeln:
 
 - Gesundheit liegt zwischen 0 und 1. Kritischer Mangel, Gift und Sporen senken sie, Energie und Ruhe heben sie. Bei 0 stirbt das Florauni.
 - **Grauschimmel** entsteht bei kühlem, feuchtem Klima und durch Nähe zu Erkrankten.
-- **Anzeichen in dieser Reihenfolge:** matter Kragen, graue Flecken, Husten, Rückzug.
+- **Anzeichen in dieser Reihenfolge:** matte Ohren, graue Flecken, Husten, Rückzug.
 - **Behandlung:** trocken und warm halten, Heilkraut geben, absondern.
 - Vor einem Tod gibt es mindestens einen halben Spieltag (S) deutliche Anzeichen.
+
+### 4.5 Aussehen und Ausdruck
+
+![Konzeptskizze eines Florauni mit Stimmungen und Varianten](docs/florauni-konzept.png)
+
+Die Skizze legt Körperbau und Ausdruck fest, nicht die endgültige Grafikqualität.
+
+**Feste Merkmale**, auch bei allen Zuchtvarianten:
+
+- großer Kopf, kurzer Hals, kompakter Körper, kurze Schnauze, große Augen
+- wolliges Moosfell mit hellen Blattadern
+- zwei seitlich getragene Blattohren mit kleinen Nebenblättern, am Ansatz in Fellfarbe, zur Spitze in Blattfarbe
+- eingerollter Rankenschwanz mit kleinen Trieben, kein blattförmiger Schweif
+- runde, weiche Pfoten mit drei Zehen
+- keine Blätter an Hals, Brust oder Beinen, keine cremefarbene Grundfarbe
+
+**Vererbbar:** Fell- und Blattfarbe, Muster, Körperbau, Länge, Breite und Haltung der Ohren, Nebenblätter. Aussehen und Charakter vererben sich getrennt. Die Linien in der Skizze sind Beispiele.
+
+| Zustand | Ohren | Körper und Gesicht |
+|---|---|---|
+| zufrieden | offen, satte Farbe | aufrecht, Schwanz eingerollt |
+| durstig | welk, blass, hängend | Kopf tief, müde Augen |
+| ängstlich | schmal, angelegt | geduckt, große Augen |
+| schlafend | locker abgelegt | eingerollt, Nase am Schwanz |
+| krank | matt, hängend | graue Flecken im Fell |
+| aufmerksam | zum Reiz gedreht | Blick folgt |
+
+Beide Ohren bewegen sich einzeln. Sie zeigen, worauf das Florauni gerade achtet, und nutzen dafür die echten Werte aus der Simulation.
 
 ## 5. Gehirn
 
@@ -215,7 +243,7 @@ Sichtbare Reaktionen:
 |---|---|
 | Wort unbekannt | sieht den Spieler fragend an, probiert etwas |
 | verstanden, leichte Bedürfnisse | folgt |
-| verstanden, starke Not | zeigt die Not am Kragen und sorgt für sich |
+| verstanden, starke Not | zeigt die Not an den Ohren und sorgt für sich |
 | oft grundlos gerufen | reagiert langsamer |
 | geringes Vertrauen | zögert, hält Abstand |
 
@@ -250,7 +278,7 @@ Sie sind schwach und können überlernt werden: bei Durst Feuchtes suchen, bei H
 
 | Gengruppe | Beispiele |
 |---|---|
-| Aussehen | Farbe, Muster, Kragenform, Größe |
+| Aussehen | Farbe, Muster, Ohrform, Größe |
 | Stoffwechsel | Verbrauch, Wohlfühlbereiche, Abwehr |
 | Gehirn | Stärke und Trägheit einzelner Netzbereiche, Lerntempo |
 | Charakter | siehe 6.2 |
@@ -336,6 +364,15 @@ Vorgaben:
 - Ein Schritt mit 10 Floraunis braucht auf einem durchschnittlichen PC höchstens 5 ms (S).
 - Der Code bleibt einfach: wenige Abhängigkeiten, kein `unsafe` ohne Begründung.
 
+**Grafik:**
+
+- 2D-Seitenansicht mit mehreren Ebenen. Stil: weich und niedlich, runde Formen, farbige Konturen, sanfte Schattierung.
+- Jedes Florauni besteht aus Einzelteilen an einem 2D-Skelett. Ein Satz Teile reicht für alle, Gene verändern Farbe, Form und Größe.
+- Zwei Beine liegen vor dem Körper, zwei dahinter, die hinteren sind dunkler und stehen etwas höher.
+- Wenige Grundanimationen werden mit berechneter Bewegung gemischt: Atmen, Blicken, Ohren drehen, Nachschwingen von Ohren und Schwanz.
+- Die Grafik liest nur Werte aus der Simulation und verändert sie nie.
+- Phase 1 bis 3 nutzen einfache Formen. Die endgültigen Teile entstehen für Phase 4.
+
 **Evolution vor dem Release:** Das Labor sucht auf der CPU einen guten Grundbauplan und Startgene, eine Welt je Kern. Bewertet werden Überleben, Lernfähigkeit, Folgsamkeit und Vielfalt. Eine GPU-Fassung kommt nur, wenn Messungen sie rechtfertigen.
 
 ## 9. Tests und Abnahme
@@ -377,13 +414,13 @@ Vorgaben:
 
 | Risiko | Gegenmittel |
 |---|---|
-| Lernen ist nicht sichtbar | Inspektor und Kragen früh testen |
+| Lernen ist nicht sichtbar | Inspektor und Ohren früh testen |
 | Nur 1.735 lernende Gewichte reichen nicht | in Phase 2 die Mischschicht vergrößern oder mitlernen lassen |
 | Folgsame wirken ferngesteuert | Eigenantrieb, Notschwelle und sichtbare Gründe abstimmen |
 | Alle züchten nur Folgsame | Vorteile eigenwilliger Floraunis messen und stärken |
 | Rust erschwert den Einstieg für Mitwirkende | einfacher Code, kurze Erklärung je Baustein |
 
-**Offen:** Bildstil, Ton, Umgang mit dem Tod im Spielton, Vertrieb, Lizenz des Projekts.
+**Offen:** Ton, Umgang mit dem Tod im Spielton, Vertrieb, Lizenz des Projekts.
 
 ## 12. Eigenständigkeit
 
