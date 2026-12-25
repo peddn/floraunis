@@ -1,6 +1,6 @@
-# Glashaus (Arbeitstitel)
+# Floraunis
 
-Ein Spiel um **Floraunis**, lernende Wesen, halb Tier, halb Pflanze, in einem überwucherten Gewächshaus. Du steuerst sie nicht, sondern pflegst, unterrichtest und verstehst sie.
+Ein Spiel um lernende Wesen, die Floraunis, halb Tier, halb Pflanze, in einem überwucherten Gewächshaus. Du steuerst sie nicht, sondern pflegst, unterrichtest und verstehst sie.
 
 - Jedes Florauni hat ein eigenes kleines neuronales Netz, das im Spiel weiterlernt.
 - Ein Stoffwechsel erzeugt Bedürfnisse, und aus ihrer Befriedigung lernt das Florauni.

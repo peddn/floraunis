@@ -1,4 +1,4 @@
-# Glashaus (Arbeitstitel): Spezifikation 0.1
+# Floraunis: Spezifikation 0.1
 
 Stand: 25.12.2026. Status: Entwurf vor Phase 1, enthält keinen Code.
 
@@ -383,7 +383,7 @@ Vorgaben:
 | Alle züchten nur Folgsame | Vorteile eigenwilliger Floraunis messen und stärken |
 | Rust erschwert den Einstieg für Mitwirkende | einfacher Code, kurze Erklärung je Baustein |
 
-**Offen:** endgültiger Name des Spiels, Bildstil, Ton, Umgang mit dem Tod im Spielton, Vertrieb, Lizenz des Projekts.
+**Offen:** Bildstil, Ton, Umgang mit dem Tod im Spielton, Vertrieb, Lizenz des Projekts.
 
 ## 12. Eigenständigkeit
 
