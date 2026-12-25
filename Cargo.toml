@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["simulation", "labor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# Die Tests rechnen ganze Spieltage durch und brauchen dafür Optimierung.
+[profile.dev]
+opt-level = 2
